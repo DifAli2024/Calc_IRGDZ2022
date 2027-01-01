@@ -18,4 +18,36 @@ class IrgCalculatorTest extends TestCase
 
         $this->assertEquals('5800.00', $result);
     }
+    public function test_calculate_zero_salary(): void
+{
+    $this->assertEquals(0.0, IrgCalculator::calculate(0));
+}
+
+public function test_calculate_negative_salary(): void
+{
+    $this->assertEquals(0.0, IrgCalculator::calculate(-1000));
+}
+public function test_calculate_from_text(): void
+{
+    $this->assertEquals(
+        IrgCalculator::calculate(50000),
+        IrgCalculator::calculateFromText('50000')
+    );
+}
+
+public function test_calculate_from_text_with_decimal(): void
+{
+    $this->assertEquals(
+        IrgCalculator::calculate(50000),
+        IrgCalculator::calculateFromText('50000.00')
+    );
+}
+
+public function test_calculate_from_empty_text(): void
+{
+    $this->assertEquals(
+        0.0,
+        IrgCalculator::calculateFromText('')
+    );
+}
 }
